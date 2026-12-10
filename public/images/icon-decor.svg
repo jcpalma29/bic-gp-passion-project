@@ -1,0 +1,20 @@
+<svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-8" y="-8" width="76" height="76"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(4px);clip-path:url(#bgblur_1_208_397_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="8">
+<g clip-path="url(#clip0_208_397)">
+<rect width="60" height="60" rx="30" fill="white" fill-opacity="0.01"/>
+<path d="M27 36L33 30L27 24" stroke="white" stroke-width="2" stroke-linecap="square"/>
+<circle cx="30" cy="30" r="29.5" stroke="white" stroke-opacity="0.1"/>
+<path d="M30 0.5C35.8346 0.5 41.5381 2.23015 46.3893 5.47165C51.2406 8.71315 55.0217 13.3204 57.2544 18.7108C59.4872 24.1013 60.0714 30.0327 58.9332 35.7552C57.7949 41.4776 54.9853 46.734 50.8596 50.8597" stroke="url(#paint0_radial_208_397)"/>
+</g>
+</g>
+<defs>
+<clipPath id="bgblur_1_208_397_clip_path" transform="translate(8 8)"><rect width="60" height="60" rx="30"/>
+</clipPath><radialGradient id="paint0_radial_208_397" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(30 30) rotate(90) scale(30)">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+<clipPath id="clip0_208_397">
+<rect width="60" height="60" rx="30" fill="white"/>
+</clipPath>
+</defs>
+</svg>

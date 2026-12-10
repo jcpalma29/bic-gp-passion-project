@@ -40,5 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# local tool settings & secrets
+.claude/settings.local.json
+.mcp.json
+
 # local AI assistant config
 CLAUDE.md
