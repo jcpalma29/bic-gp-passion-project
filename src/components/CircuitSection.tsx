@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Reveal from '@/components/Reveal';
 
 const stats = [
   { label: 'First Grand Prix', value: '2004' },
@@ -10,14 +11,16 @@ const stats = [
 export default function CircuitSection() {
   return (
     <section className="relative w-full overflow-hidden bg-black" style={{ aspectRatio: '1920 / 1060' }}>
-      <Image
-        src="/images/circuit-night.png"
-        alt="Bahrain International Circuit aerial night view"
-        fill
-        sizes="100vw"
-        className="object-cover object-center"
-        loading="lazy"
-      />
+      <Reveal variant="zoom" className="absolute inset-0">
+        <Image
+          src="/images/circuit-night.png"
+          alt="Bahrain International Circuit aerial night view"
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+          loading="lazy"
+        />
+      </Reveal>
 
       {/* Gradient: darken edges/corners without killing the image */}
       <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.45) 100%)' }} />
@@ -29,6 +32,7 @@ export default function CircuitSection() {
         <div className="flex justify-between items-start">
 
           {/* Title — top left */}
+          <Reveal variant="left" delay={300}>
           <h2
             className="text-white uppercase leading-none tracking-tight"
             style={{
@@ -41,8 +45,10 @@ export default function CircuitSection() {
           >
             Bahrain<br />International Circuit
           </h2>
+          </Reveal>
 
           {/* Description + CTA — top right */}
+          <Reveal variant="right" delay={500}>
           <div
             className="flex flex-col items-end gap-4 text-right"
             style={{ maxWidth: 'clamp(240px, 22vw, 360px)', marginTop: '0.25em' }}
@@ -56,7 +62,7 @@ export default function CircuitSection() {
             </p>
             <a
               href="#"
-              className="inline-flex items-center gap-2 text-white uppercase tracking-widest hover:opacity-70 transition-opacity"
+              className="inline-flex items-center gap-2 text-white uppercase tracking-widest hover:opacity-70 transition-opacity duration-500 ease-luxe"
               style={{ fontFamily: 'var(--font-body)', fontSize: 'clamp(10px, 0.75vw, 13px)', letterSpacing: '0.15em' }}
             >
               Learn More
@@ -65,14 +71,15 @@ export default function CircuitSection() {
               </svg>
             </a>
           </div>
+          </Reveal>
         </div>
 
         {/* Bottom stats bar */}
         <div className="flex items-center w-full" style={{ gap: 0 }}>
           {stats.map((s, i) => (
+            <Reveal key={s.label} delay={700 + i * 120} className="flex-1">
             <div
-              key={s.label}
-              className="flex items-baseline gap-2 flex-1"
+              className="flex items-baseline gap-2"
               style={{ borderLeft: i > 0 ? '1px solid rgba(255,255,255,0.15)' : 'none', paddingLeft: i > 0 ? 'clamp(16px, 2vw, 32px)' : 0 }}
             >
               <span
@@ -88,6 +95,7 @@ export default function CircuitSection() {
                 {s.value}
               </span>
             </div>
+            </Reveal>
           ))}
         </div>
 

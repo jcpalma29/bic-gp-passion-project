@@ -8,6 +8,11 @@
   --font-display: 'Barlow Condensed', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-racing: 'Bebas Neue', sans-serif;
+
+  --ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-duration: 1.2s;
+  --reveal-duration-slow: 2.4s;
+  --reveal-distance: 40px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -23,3 +28,45 @@ body {
 img { display: block; }
 a { text-decoration: none; color: inherit; }
 button { cursor: pointer; font-family: inherit; }
+
+.reveal {
+  opacity: 0;
+  transition:
+    opacity var(--reveal-duration) var(--ease-luxe),
+    transform var(--reveal-duration) var(--ease-luxe);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal--up { transform: translate3d(0, var(--reveal-distance), 0); }
+.reveal--down { transform: translate3d(0, calc(var(--reveal-distance) * -0.5), 0); }
+.reveal--left { transform: translate3d(calc(var(--reveal-distance) * -1.25), 0, 0); }
+.reveal--right { transform: translate3d(calc(var(--reveal-distance) * 1.25), 0, 0); }
+.reveal--scale { transform: scale(0.96); }
+
+.reveal--zoom {
+  transform: scale(1.15);
+  transition-duration: var(--reveal-duration-slow);
+}
+
+.reveal--line-x {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.reveal--line-y {
+  transform: scaleY(0);
+  transform-origin: center top;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

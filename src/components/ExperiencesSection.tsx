@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Reveal from '@/components/Reveal';
 
 function GpCircuitIcon() {
   return (
@@ -70,8 +71,8 @@ export default function ExperiencesSection() {
         {/* Header */}
         <div className="flex items-start justify-between">
           <div className="flex gap-3">
-            <div className="w-[3px] bg-[#FE4F00] self-stretch" />
-            <div>
+            <Reveal variant="line-y" className="w-[3px] bg-[#FE4F00] self-stretch" />
+            <Reveal delay={150}>
               <span
                 className="text-[#FE4F00] text-[11px] font-semibold tracking-[0.18em] uppercase block mb-1"
                 style={{ fontFamily: 'var(--font-body)' }}
@@ -84,8 +85,9 @@ export default function ExperiencesSection() {
               >
                 Featured Experience
               </h2>
-            </div>
+            </Reveal>
           </div>
+          <Reveal variant="fade" delay={400}>
           <a
             href="#"
             className="shrink-0 inline-flex items-center gap-2 text-[#FE4F00] text-sm font-semibold tracking-[0.1em] uppercase mt-1 hover:opacity-80 transition-opacity"
@@ -96,14 +98,15 @@ export default function ExperiencesSection() {
               <path d="M3 8h10M9 4l4 4-4 4" stroke="#FE4F00" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </a>
+          </Reveal>
         </div>
 
         {/* Cards */}
         <div className="flex flex-col gap-6">
-          {experiences.map(({ id, Icon, tag, title, desc, image, buttons }) => (
+          {experiences.map(({ id, Icon, tag, title, desc, image, buttons }, i) => (
+            <Reveal key={id} variant={i % 2 === 0 ? 'left' : 'right'} delay={150 + i * 200}>
             <div
-              key={id}
-              className="flex flex-col md:flex-row overflow-hidden"
+              className="flex flex-col md:flex-row overflow-hidden group"
               style={{ clipPath: 'polygon(39px 0%, 100% 0%, 100% calc(100% - 39px), calc(100% - 39px) 100%, 0% 100%, 0% 39px)' }}
             >
 
@@ -114,7 +117,7 @@ export default function ExperiencesSection() {
                   alt={title}
                   fill
                   sizes="(max-width:768px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-cover group-hover:scale-105 transition-transform duration-1000 ease-luxe"
                   loading="lazy"
                 />
               </div>
@@ -160,7 +163,7 @@ export default function ExperiencesSection() {
                   <div className="flex items-center gap-3">
                     <a
                       href="#"
-                      className="inline-flex items-center bg-[#F40016] text-white text-[11px] font-semibold tracking-[0.1em] uppercase px-6 py-3 hover:bg-red-700 transition-colors"
+                      className="inline-flex items-center bg-[#F40016] text-white text-[11px] font-semibold tracking-[0.1em] uppercase px-6 py-3 hover:bg-red-700 hover:-translate-y-0.5 transition duration-500 ease-luxe"
                       style={{ fontFamily: 'var(--font-body)', borderLeft: '8px solid #A8000E' }}
                     >
                       Book Session
@@ -168,7 +171,7 @@ export default function ExperiencesSection() {
                     {buttons.includes('schedule') && (
                       <a
                         href="#"
-                        className="inline-flex items-center bg-[#E8EAF2] text-[#6B728A] text-[11px] font-semibold tracking-[0.1em] uppercase px-6 py-3 hover:bg-[#D8DAE8] transition-colors"
+                        className="inline-flex items-center bg-[#E8EAF2] text-[#6B728A] text-[11px] font-semibold tracking-[0.1em] uppercase px-6 py-3 hover:bg-[#D8DAE8] hover:-translate-y-0.5 transition duration-500 ease-luxe"
                         style={{ fontFamily: 'var(--font-body)' }}
                       >
                         Schedule
@@ -179,6 +182,7 @@ export default function ExperiencesSection() {
               </div>
 
             </div>
+            </Reveal>
           ))}
         </div>
 

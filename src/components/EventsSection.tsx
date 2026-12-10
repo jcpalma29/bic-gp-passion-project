@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Reveal from '@/components/Reveal';
 
 const events = [
   {
@@ -45,8 +46,8 @@ export default function EventsSection() {
         <div className="flex items-end justify-between mb-10">
           <div className="flex items-stretch gap-4">
             {/* Orange left accent bar */}
-            <div className="w-1 bg-[#FE4F00] self-stretch rounded-sm" aria-hidden="true" />
-            <div>
+            <Reveal variant="line-y" className="w-1 bg-[#FE4F00] self-stretch rounded-sm" />
+            <Reveal delay={150}>
               <span
                 className="block text-[#FE4F00] text-xs font-semibold tracking-[0.18em] uppercase mb-1"
                 style={{ fontFamily: 'var(--font-body)' }}
@@ -63,9 +64,10 @@ export default function EventsSection() {
               >
                 Discover Our Events
               </h2>
-            </div>
+            </Reveal>
           </div>
 
+          <Reveal variant="fade" delay={400}>
           <a
             href="#"
             className="shrink-0 inline-flex items-center gap-2 text-[#FE4F00] text-sm font-semibold tracking-[0.12em] uppercase hover:opacity-80 transition-opacity"
@@ -76,26 +78,29 @@ export default function EventsSection() {
               <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
+          </Reveal>
         </div>
 
         {/* Event cards grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {events.map((event) => (
+          {events.map((event, i) => (
+            <Reveal key={event.id} delay={200 + i * 150} className="flex">
             <article
-                key={event.id}
-                className="bg-black/20 flex flex-col group"
+                className="bg-black/20 flex flex-col flex-1 group transition-colors duration-700 ease-luxe hover:bg-black/40"
                 style={{ clipPath: 'polygon(48px 0%, 100% 0%, 100% 100%, 0% 100%, 0% 48px)' }}
               >
               {/* Card image */}
               <div className="relative w-full aspect-[4/3] overflow-hidden shrink-0">
-                <Image
-                  src={event.image}
-                  alt={event.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
+                <Reveal variant="zoom" delay={200 + i * 150} className="absolute inset-0">
+                  <Image
+                    src={event.image}
+                    alt={event.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-1000 ease-luxe"
+                    loading="lazy"
+                  />
+                </Reveal>
               </div>
 
               {/* Card body */}
@@ -141,7 +146,7 @@ export default function EventsSection() {
                 {/* Learn more link */}
                 <a
                   href="#"
-                  className="inline-flex items-center gap-2 text-white text-xs font-semibold tracking-[0.14em] uppercase hover:text-[#FE4F00] transition-colors mt-2"
+                  className="inline-flex items-center gap-2 text-white text-xs font-semibold tracking-[0.14em] uppercase hover:text-[#FE4F00] hover:gap-3 transition-all duration-500 ease-luxe mt-2"
                   style={{ fontFamily: 'var(--font-body)' }}
                 >
                   Learn More
@@ -151,6 +156,7 @@ export default function EventsSection() {
                 </a>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>

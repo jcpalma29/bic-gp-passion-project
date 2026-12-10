@@ -8,13 +8,16 @@ import NewsSection from '@/components/NewsSection';
 import NewsletterSection from '@/components/NewsletterSection';
 import PartnersSection from '@/components/PartnersSection';
 import Footer from '@/components/Footer';
+import Reveal from '@/components/Reveal';
 
 export default function Home() {
   return (
     <>
       {/* Hero with transparent navbar overlay */}
       <div style={{ position: 'relative' }}>
-        <Navbar />
+        <Reveal variant="down" delay={900} className="relative z-50">
+          <Navbar />
+        </Reveal>
         <HeroSection />
       </div>
 
@@ -28,7 +31,7 @@ export default function Home() {
         <PartnersSection />
       </main>
 
-      <hr className="border-white/[0.08] mx-10" />
+      <Reveal variant="line-x" className="mx-10 h-px bg-white/[0.08]" />
       <Footer />
     </>
   );

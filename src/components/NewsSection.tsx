@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Reveal from '@/components/Reveal';
 
 const newsItems = [
   {
@@ -28,13 +29,16 @@ export default function NewsSection() {
 
         {/* Header */}
         <div className="flex items-center gap-6">
+          <Reveal>
           <h2
             className="text-white uppercase whitespace-nowrap"
             style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px,2.5vw,36px)', fontWeight: 700 }}
           >
             Latest News
           </h2>
-          <div className="flex-1 h-px" style={{ backgroundColor: 'rgba(255,255,255,0.15)' }} />
+          </Reveal>
+          <Reveal variant="line-x" delay={200} className="flex-1 h-px bg-white/15" />
+          <Reveal variant="fade" delay={500}>
           <a
             href="#"
             className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.06em] uppercase hover:opacity-70 transition-opacity whitespace-nowrap"
@@ -45,6 +49,7 @@ export default function NewsSection() {
               <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
+          </Reveal>
         </div>
 
         {/* Content grid */}
@@ -53,9 +58,9 @@ export default function NewsSection() {
           {/* Left: news list */}
           <div className="flex flex-col">
             {newsItems.map((item, i) => (
-              <div key={item.id}>
+              <Reveal key={item.id} variant="left" delay={200 + i * 150}>
               <article
-                className="flex flex-col gap-2 py-8 pr-8 pl-5 cursor-pointer group"
+                className="flex flex-col gap-2 py-8 pr-8 pl-5 cursor-pointer group transition-transform duration-700 ease-luxe hover:translate-x-1.5"
                 style={{
                   borderLeft: item.active ? '3px solid #FE4F00' : '3px solid transparent',
                 }}
@@ -79,25 +84,28 @@ export default function NewsSection() {
                   {item.title}
                 </h3>
               </article>
-              </div>
+              </Reveal>
             ))}
           </div>
 
           {/* Right: featured image */}
-          <article className="relative overflow-hidden group min-h-[380px]" style={{ clipPath: 'polygon(50px 0%, 100% 0%, 100% calc(100% - 50px), calc(100% - 50px) 100%, 0% 100%, 0% 50px)' }}>
-            <Image
-              src="/images/news-featured.png"
-              alt="Burnout Nights thrills continue Friday night with second edition this Ramadan at BIC"
-              fill
-              sizes="(max-width:1024px) 100vw, 60vw"
-              className="object-cover group-hover:scale-105 transition-transform duration-500"
-              loading="lazy"
-            />
+          <Reveal variant="scale" delay={300}>
+          <article className="relative overflow-hidden group h-full min-h-[380px]" style={{ clipPath: 'polygon(50px 0%, 100% 0%, 100% calc(100% - 50px), calc(100% - 50px) 100%, 0% 100%, 0% 50px)' }}>
+            <Reveal variant="zoom" delay={300} className="absolute inset-0">
+              <Image
+                src="/images/news-featured.png"
+                alt="Burnout Nights thrills continue Friday night with second edition this Ramadan at BIC"
+                fill
+                sizes="(max-width:1024px) 100vw, 60vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-1000 ease-luxe"
+                loading="lazy"
+              />
+            </Reveal>
             <div
               className="absolute inset-0"
               style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 55%, transparent 100%)' }}
             />
-            <div className="absolute bottom-0 left-0 right-0 p-7 flex flex-col gap-3">
+            <Reveal delay={700} className="absolute bottom-0 left-0 right-0 p-7 flex flex-col gap-3">
               <div className="flex items-center self-start gap-1">
                 <span
                   className="text-white text-[10px] font-bold tracking-[0.14em] uppercase px-4 py-1.5 inline-block"
@@ -118,8 +126,9 @@ export default function NewsSection() {
               >
                 Kanoo Motors Rolling Drag Night returns to light up the strip on Thursday (26 February) at Bahrain International Circuit (BIC)
               </p>
-            </div>
+            </Reveal>
           </article>
+          </Reveal>
 
         </div>
       </div>

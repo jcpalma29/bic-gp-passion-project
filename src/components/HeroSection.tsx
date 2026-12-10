@@ -1,16 +1,19 @@
 import Image from 'next/image';
+import Reveal from '@/components/Reveal';
 
 export default function HeroSection() {
   return (
     <section className="relative w-full min-h-screen bg-[#0F0F0F] flex items-end overflow-hidden">
-      <Image
-        src="/images/hero-bg.png"
-        alt="F1 Gulf Air Bahrain Grand Prix"
-        fill
-        sizes="100vw"
-        className="object-cover object-[center_30%]"
-        priority
-      />
+      <Reveal variant="zoom" className="absolute inset-0">
+        <Image
+          src="/images/hero-bg.png"
+          alt="F1 Gulf Air Bahrain Grand Prix"
+          fill
+          sizes="100vw"
+          className="object-cover object-[center_30%]"
+          priority
+        />
+      </Reveal>
 
       {/* Gradient overlays */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/30 to-transparent" />
@@ -22,14 +25,17 @@ export default function HeroSection() {
         {/* Left: copy */}
         <div className="flex flex-col gap-5 max-w-[600px]">
           {/* Badge */}
+          <Reveal delay={300} className="self-start">
           <span
             className="self-start bg-[#F40016] text-white text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1.5"
             style={{ fontFamily: 'var(--font-body)' }}
           >
             On Sale Now
           </span>
+          </Reveal>
 
           {/* Heading */}
+          <Reveal delay={450}>
           <h1
             className="text-white uppercase leading-[0.9] tracking-tight"
             style={{
@@ -41,8 +47,10 @@ export default function HeroSection() {
             10-12 April<br />
             <span style={{ color: '#F40016' }}>Bahrain </span>Grand Prix
           </h1>
+          </Reveal>
 
           {/* Subtext */}
+          <Reveal delay={600}>
           <p
             className="text-white/70 text-base leading-relaxed max-w-[520px]"
             style={{ fontFamily: 'var(--font-body)' }}
@@ -50,24 +58,25 @@ export default function HeroSection() {
             Witness the pinnacle of motorsport under the desert stars.<br />
             Secure your seat at the Sakhir circuit.
           </p>
+          </Reveal>
 
           {/* CTAs */}
-          <div className="flex items-center gap-3 mt-1 flex-wrap">
+          <Reveal delay={750} className="flex items-center gap-3 mt-1 flex-wrap">
             <a
               href="#"
-              className="inline-flex items-center bg-[#F40016] text-white text-xs font-bold tracking-[0.14em] uppercase px-7 py-4 hover:bg-red-700 transition-colors"
+              className="inline-flex items-center bg-[#F40016] text-white text-xs font-bold tracking-[0.14em] uppercase px-7 py-4 hover:bg-red-700 hover:-translate-y-0.5 transition duration-500 ease-luxe"
               style={{ fontFamily: 'var(--font-body)' }}
             >
               Buy Tickets
             </a>
             <a
               href="#"
-              className="inline-flex items-center bg-white/10 text-white/80 text-xs font-semibold tracking-[0.14em] uppercase px-7 py-4 hover:bg-white/20 transition-colors"
+              className="inline-flex items-center bg-white/10 text-white/80 text-xs font-semibold tracking-[0.14em] uppercase px-7 py-4 hover:bg-white/20 hover:-translate-y-0.5 transition duration-500 ease-luxe"
               style={{ fontFamily: 'var(--font-body)' }}
             >
               Explore Event
             </a>
-          </div>
+          </Reveal>
         </div>
 
         {/* Right: slide counter + next arrow */}
@@ -83,7 +92,7 @@ export default function HeroSection() {
           </button> */}
 
           {/* Pagination */}
-          <div className="flex items-center gap-3">
+          <Reveal variant="fade" delay={1000} className="flex items-center gap-3">
             <span
               className="text-white text-sm font-semibold tabular-nums"
               style={{ fontFamily: 'var(--font-body)' }}
@@ -105,7 +114,7 @@ export default function HeroSection() {
             >
               05
             </span>
-          </div>
+          </Reveal>
         </div>
 
       </div>

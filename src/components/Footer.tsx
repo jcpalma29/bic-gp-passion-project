@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import Reveal from '@/components/Reveal';
 
 const cols = [
   { heading: 'Heading', links: ['Text', 'Text', 'Text'] },
@@ -54,7 +55,7 @@ export default function Footer() {
         <div className="flex items-start justify-between gap-16 pb-16 border-b border-white/[0.08]">
 
           {/* Left: logo + socials */}
-          <div className="flex flex-col gap-8">
+          <Reveal className="flex flex-col gap-8">
             <Link href="/" aria-label="BIC Home">
               <Image src="/images/bic-logo.svg" alt="Bahrain International Circuit" width={130} height={58} />
             </Link>
@@ -70,12 +71,12 @@ export default function Footer() {
                 </a>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* Right: nav columns */}
           <div className="flex gap-20 flex-shrink-0">
             {cols.map((col, i) => (
-              <div key={i} className="flex flex-col gap-5">
+              <Reveal key={i} delay={150 + i * 120} className="flex flex-col gap-5">
                 <h3
                   className="text-white/90 text-sm font-medium"
                   style={{ fontFamily: 'var(--font-body)' }}
@@ -95,13 +96,13 @@ export default function Footer() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
 
         {/* Bottom */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-8">
+        <Reveal variant="fade" delay={300} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-8">
           <p className="text-white/35 text-xs" style={{ fontFamily: 'var(--font-body)' }}>
             © 2026. Bahrain International Circuit | All rights reserved
           </p>
@@ -119,7 +120,7 @@ export default function Footer() {
               </span>
             ))}
           </div>
-        </div>
+        </Reveal>
 
       </div>
     </footer>
